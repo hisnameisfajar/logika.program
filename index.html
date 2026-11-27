@@ -168,7 +168,7 @@ function saveLocal(){try{localStorage.setItem('lkpdLogikaProgram',JSON.stringify
 function restoreLocal(){try{const d=JSON.parse(localStorage.getItem('lkpdLogikaProgram')||'{}');Object.entries(d).forEach(([id,val])=>{const el=document.getElementById(id);if(el&&typeof val==='string')el.value=val;});if(d.quizRawScore!==undefined&&d.quizRawScore!==null){quizRawScore=Number(d.quizRawScore);document.getElementById('quizScore').style.display='block';document.getElementById('quizScore').textContent=`Nilai kuis tersimpan: ${quizRawScore}/100.`;}if(d.simulasi){Object.entries(d.simulasi).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.value=val;});}if(Array.isArray(d.quiz))d.quiz.forEach((v,i)=>{if(v!==null){const el=document.querySelector(`input[name=q${i}][value="${v}"]`);if(el)el.checked=true;}});}catch(e){}}
 
 // GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT SETELAH DEPLOY.
-const GOOGLE_APPS_SCRIPT_URL = "TEMPEL_URL_WEB_APP_APPS_SCRIPT_DI_SINI";
+const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz2f8OwV6tvU_Ik1wE0bVGUS8rduE_tyyn604-saT9vUDDz1P0-6B_ReA4JgxuzzAjCPA/exec";
 const LKPD_VERSION = "logika-program-kelas-x-v1";
 function makeSubmissionId(){
   const key="lkpdSubmissionId";
