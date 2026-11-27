@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LKPD Interaktif - Logika Program | Informatika Kelas X</title>
+<style>
+:root{--navy:#17365d;--blue:#2563eb;--teal:#0f766e;--gold:#f4b942;--ink:#172033;--muted:#64748b;--line:#dbe3ef;--paper:#fff;--bg:#f3f6fb;--good:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142c4e,#245b91);color:#fff;padding:34px 18px}
+.hero{max-width:980px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:800;color:#c9e4ff}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin:.35rem 0}.hero p{color:#e2edfa;max-width:700px;margin:.6rem 0 0}
+main{max-width:980px;margin:24px auto;padding:0 16px 50px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer;background:var(--blue);color:#fff}
+button.secondary{background:#e6edf7;color:#17365d}button.teal{background:var(--teal)}button:focus,input:focus,textarea:focus{outline:3px solid #93c5fd;outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 4px 16px #193b6410}
+h2{font-size:1.35rem;margin:0 0 12px;color:var(--navy)}h3{font-size:1.05rem;margin:18px 0 8px;color:#1e4775}
+.tag{display:inline-block;background:#e8f1ff;color:#1d4ed8;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:800;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:700;margin:10px 0 5px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:82px;resize:vertical}
+.note{background:#eff6ff;border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px;margin:12px 0}
+.case{background:#f8fafc;border:1px dashed #9eb2cc;padding:14px;border-radius:10px}
+.result{margin-top:10px;padding:13px;border-radius:10px;background:#f1f5f9;font-weight:700}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pill{padding:7px 12px;border-radius:8px;background:#e7eef8;color:#21446f;font-weight:700}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left}th{background:#edf3fa}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{background:#101c2e;color:#e5efff;padding:15px;border-radius:10px;overflow:auto}
+.question{padding:13px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}
+.options label{font-weight:500;display:flex;gap:9px;align-items:flex-start;margin:7px 0}.options input{width:auto;margin-top:6px}
+.feedback{font-size:.92rem;margin-top:6px}
+.progress{height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden}.progress>div{height:100%;background:var(--teal);width:0;transition:width .2s}
+.small{color:var(--muted);font-size:.9rem}.score-grid{display:grid;grid-template-columns:1fr 130px 70px;gap:8px;align-items:center;margin:10px 0}.score-grid input{max-width:130px}.score-total{background:#eaf5f2;border:1px solid #a7d7ca;border-radius:12px;padding:16px;margin-top:14px}.score-total strong{font-size:1.8rem;color:#0f766e}.footer{text-align:center;color:var(--muted);font-size:.85rem;margin:26px 0}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:17px}header{padding:27px 16px}.score-grid{grid-template-columns:1fr 100px}.score-grid .max-score{display:none}}
+@media print{body{background:#fff;font-size:12pt}header{background:#fff;color:#000;padding:10px 0;border-bottom:2px solid #17365d}.hero p,.eyebrow{color:#333}main{max-width:none;margin:0;padding:0}.toolbar,.no-print,button{display:none!important}.card{box-shadow:none;break-inside:avoid;border:1px solid #bbb;padding:14px;margin:10px 0}input,textarea{border:0;border-bottom:1px solid #777;border-radius:0;padding:4px}textarea{min-height:55px}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Lembar Kerja Peserta Didik • Informatika Kelas X</div>
+<h1>Logika Program</h1>
+<p>Ekspresi, percabangan, dan perulangan — rancang, telusuri, uji, lalu jelaskan cara program bekerja.</p>
+</div></header>
+<main>
+<div class="toolbar no-print">
+<button class="teal" onclick="submitLKPD()">Kirim Hasil LKPD</button>
+<button class="secondary" onclick="window.print()">Cetak / Simpan PDF (opsional)</button>
+<button class="secondary" onclick="clearForm()">Kosongkan LKPD</button>
+</div>
+<div class="card no-print" id="submissionPanel">
+  <span class="tag">Pengumpulan digital</span>
+  <h2>Kirim Hasil Pengerjaan</h2>
+  <p>Pastikan nama, kelas, jawaban aktivitas, dan cek pemahaman sudah lengkap. Setelah dikirim, hasil akan masuk ke rekap guru.</p>
+  <div class="result" id="submissionStatus" aria-live="polite">Status: belum dikirim.</div>
+</div>
+<div class="card">
+<span class="tag">Identitas</span><h2>Data Peserta Didik</h2>
+<div class="grid">
+<div><label for="nama">Nama lengkap</label><input id="nama" data-save placeholder="Nama murid"></div>
+<div><label for="kelas">Kelas</label><input id="kelas" data-save placeholder="Contoh: X-A"></div>
+<div><label for="kelompok">Kelompok</label><input id="kelompok" data-save placeholder="Nama / nomor kelompok"></div>
+<div><label for="tanggal">Tanggal</label><input id="tanggal" type="date" data-save></div>
+</div>
+</div>
+<div class="card">
+<span class="tag">Panduan</span><h2>Tujuan Pembelajaran</h2>
+<p>Setelah menyelesaikan LKPD, kamu diharapkan mampu:</p>
+<ul><li>Menjelaskan penggunaan operator aritmatika, perbandingan, dan logika.</li><li>Menganalisis cara program mengambil keputusan.</li><li>Menelusuri proses perulangan langkah demi langkah.</li><li>Menemukan kesalahan logika sederhana dalam program.</li></ul>
+<div class="note"><b>Petunjuk:</b> Kerjakan secara mandiri atau dalam kelompok 3–4 orang. Diskusikan alasan dari setiap jawaban, bukan hanya hasil akhirnya. Contoh kode pada LKPD menggunakan bahasa C/C++.</div>
+</div>
+<div class="card">
+<span class="tag">Aktivitas 1 • Eksplorasi</span><h2>Merancang Program: Tuntas atau Belum Tuntas?</h2>
+<div class="case">Sekolah ingin membuat program sederhana untuk menentukan apakah seorang murid dinyatakan <b>TUNTAS</b> atau <b>BELUM TUNTAS</b>. Kriteria ketuntasan minimal adalah nilai 75.</div>
+<label for="tujuan">1. Apa tujuan program tersebut?</label><textarea id="tujuan" data-save placeholder="Tuliskan tujuan program..."></textarea>
+<label for="inputdata">2. Data apa yang dibutuhkan (input)?</label><textarea id="inputdata" data-save placeholder="Tuliskan data yang diperlukan..."></textarea>
+<label for="proses">3. Bagaimana proses pengolahannya?</label><textarea id="proses" data-save placeholder="Tuliskan aturan atau proses..."></textarea>
+<label for="output">4. Apa hasil yang ditampilkan (output)?</label><textarea id="output" data-save placeholder="Tuliskan hasil program..."></textarea>
+</div>
+<div class="card">
+<span class="tag">Aktivitas 2 • Eksperimen</span><h2>Mengenal Operator Sisa Pembagian (%)</h2>
+<p>Operator <code>%</code> menghasilkan sisa pembagian. Operator ini dapat digunakan untuk memeriksa bilangan genap atau ganjil.</p>
+<div class="grid"><div><label for="dividend">Bilangan pertama</label><input id="dividend" type="number" value="17"></div><div><label for="divisor">Bilangan pembagi</label><input id="divisor" type="number" value="2"></div></div>
+<div class="result" id="modResult" aria-live="polite">17 % 2 = 1</div>
+<label for="operatorExplain">Pertanyaan: Mengapa operator % dapat digunakan untuk menentukan bilangan ganjil dan genap?</label><textarea id="operatorExplain" data-save placeholder="Jelaskan dengan kata-katamu sendiri..."></textarea>
+</div>
+<div class="card">
+<span class="tag">Aktivitas 3 • Pengambilan Keputusan</span><h2>Simulasi Percabangan if-else</h2>
+<p>Aturan: jika nilai minimal 75, hasilnya TUNTAS. Jika kurang dari 75, hasilnya BELUM TUNTAS.</p>
+<label for="nilai">Masukkan nilai murid (0–100)</label><input id="nilai" type="number" min="0" max="100" value="80">
+<div class="result" id="decisionResult" aria-live="polite">Nilai 80 → TUNTAS</div>
+<p class="small">Coba nilai 74, 75, dan 90. Amati perubahan hasilnya.</p>
+<label for="decisionExplain">Pertanyaan: Jika nilai murid tepat 75, mengapa hasilnya tetap TUNTAS?</label><textarea id="decisionExplain" data-save placeholder="Jelaskan berdasarkan operator perbandingan yang digunakan..."></textarea>
+<div class="note"><b>Contoh logika:</b><pre>if (nilai &gt;= 75) {
+    cout &lt;&lt; "TUNTAS";
+} else {
+    cout &lt;&lt; "BELUM TUNTAS";
+}</pre></div>
+</div>
+<div class="card">
+<span class="tag">Aktivitas 4 • Tracing</span><h2>Menelusuri Perulangan for</h2>
+<p>Perhatikan kode C/C++ berikut:</p>
+<pre>for (int i = 0; i &lt; 5; i++) {
+    cout &lt;&lt; i &lt;&lt; endl;
+}</pre>
+<p>Program mencetak angka mulai dari 0. Kondisi diperiksa sebelum setiap putaran, dan <code>i++</code> menambah nilai i satu angka.</p>
+<label for="limit">Ubah batas perulangan (n), dari 0 sampai 20</label><input id="limit" type="number" min="0" max="20" value="5">
+<div class="result" id="loopResult" aria-live="polite"></div>
+<h3>Tabel tracing untuk n = 5</h3>
+<table><thead><tr><th>Putaran</th><th>Nilai i</th><th>Kondisi i &lt; 5</th><th>Output</th></tr></thead><tbody id="traceTable"></tbody></table>
+<label for="traceQ1">1. Mengapa angka 5 tidak ditampilkan?</label><textarea id="traceQ1" data-save></textarea>
+<label for="traceQ2">2. Apa fungsi <code>i++</code>?</label><textarea id="traceQ2" data-save></textarea>
+<label for="traceQ3">3. Apa yang terjadi jika <code>i++</code> diganti dengan <code>i--</code>?</label><textarea id="traceQ3" data-save></textarea>
+</div>
+<div class="card">
+<span class="tag">Aktivitas 5 • Analisis</span><h2>Bandingkan Jenis Perulangan</h2>
+<table><thead><tr><th>Jenis</th><th>Kapan digunakan?</th><th>Ciri utama</th></tr></thead><tbody>
+<tr><td><code>for</code></td><td>Jumlah pengulangan diketahui</td><td>Inisialisasi, kondisi, perubahan dalam satu struktur</td></tr>
+<tr><td><code>while</code></td><td>Jumlah belum diketahui, kondisi berhenti diketahui</td><td>Kondisi diperiksa sebelum isi loop</td></tr>
+<tr><td><code>do-while</code></td><td>Instruksi perlu dijalankan minimal satu kali</td><td>Kondisi diperiksa setelah isi loop</td></tr></tbody></table>
+<label for="loopChoice">Kasus: program meminta murid memasukkan PIN sampai PIN benar. Jenis perulangan mana yang paling sesuai? Jelaskan alasanmu.</label><textarea id="loopChoice" data-save></textarea>
+<label for="infinite">Apa yang dimaksud infinite loop dan bagaimana cara mencegahnya?</label><textarea id="infinite" data-save></textarea>
+</div>
+<div class="card">
+<span class="tag">Aktivitas 6 • Evaluasi</span><h2>Cek Pemahaman</h2>
+<p>Pilih satu jawaban yang paling tepat untuk setiap soal.</p>
+<div class="progress"><div id="quizProgress"></div></div><p class="small" id="progressText">0 dari 5 soal dijawab</p>
+<div id="quiz"></div>
+<button class="teal no-print" onclick="checkQuiz()">Periksa jawaban</button>
+<div id="quizScore" class="result" aria-live="polite" style="display:none"></div>
+<div class="note"><b>Informasi:</b> Skor kuis dihitung otomatis. Penilaian Aktivitas 1–5 dilakukan oleh guru setelah jawaban masuk ke lembar rekap Google Sheets.</div>
+</div>
+<div class="card">
+<span class="tag">Penutup</span><h2>Refleksi Pembelajaran</h2>
+<label for="reflection">Apa hal paling penting yang kamu pelajari hari ini?</label><textarea id="reflection" data-save placeholder="Tuliskan refleksimu..."></textarea>
+<label for="challenge">Bagian mana yang masih membingungkan? Apa yang akan kamu lakukan untuk memahaminya?</label><textarea id="challenge" data-save></textarea>
+<label for="conclusion">Tuliskan kesimpulanmu tentang perbedaan percabangan dan perulangan.</label><textarea id="conclusion" data-save></textarea>
+</div>
+<div class="footer">LKPD Informatika Kelas X • Logika Program<br>Kerjakan dengan jujur, teliti, dan berani menjelaskan alasan.</div>
+</main>
+<script>
+const quizData=[
+{q:"Jika 15 % 2, berapakah hasilnya?",o:["0","1","2"],a:1,why:"15 dibagi 2 menyisakan 1."},
+{q:"Operator untuk membandingkan dua nilai yang sama adalah ...",o:["=","==","!="],a:1,why:"Dua tanda sama dengan (==) menguji kesamaan nilai."},
+{q:"Struktur yang digunakan untuk mengambil keputusan adalah ...",o:["if-else","for","while"],a:0,why:"if-else memilih jalur berdasarkan kondisi benar atau salah."},
+{q:"Perulangan yang cocok jika jumlah pengulangan diketahui adalah ...",o:["if","for","switch"],a:1,why:"for umum digunakan ketika jumlah putaran sudah diketahui."},
+{q:"Apa yang terjadi jika kondisi perulangan tidak pernah menjadi salah?",o:["Program berhenti","Infinite loop","Program menghapus data"],a:1,why:"Perulangan terus berjalan karena syarat berhenti tidak tercapai."}
+];
+let quizRawScore=null;
+function renderQuiz(){
+ const root=document.getElementById('quiz');
+ root.innerHTML=quizData.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b><div class="options">${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> <span>${String.fromCharCode(65+j)}. ${o}</span></label>`).join('')}</div><div id="feedback${i}" class="feedback"></div></div>`).join('');
+ root.querySelectorAll('input').forEach(el=>el.addEventListener('change',updateProgress));
+}
+function updateProgress(){const n=quizData.filter((q,i)=>document.querySelector(`input[name=q${i}]:checked`)).length;document.getElementById('quizProgress').style.width=(n/quizData.length*100)+'%';document.getElementById('progressText').textContent=`${n} dari ${quizData.length} soal dijawab`;}
+function checkQuiz(){
+ let score=0;
+ quizData.forEach((q,i)=>{const selected=document.querySelector(`input[name=q${i}]:checked`);const f=document.getElementById('feedback'+i);if(selected&&Number(selected.value)===q.a){score++;f.innerHTML=`<span class="good"><b>Benar.</b></span> ${q.why}`;}else{f.innerHTML=`<span class="bad"><b>Belum tepat.</b></span> Jawaban: ${q.o[q.a]}. ${q.why}`;}});
+ const box=document.getElementById('quizScore');box.style.display='block';box.textContent=`Nilai kuis: ${score*20}/100 (${score} dari 5 jawaban benar).`;quizRawScore=score*20;saveLocal();
+}
+function updateModulo(){const a=Number(document.getElementById('dividend').value),b=Number(document.getElementById('divisor').value),r=document.getElementById('modResult');if(!Number.isFinite(a)||!Number.isFinite(b)||document.getElementById('divisor').value===''||b===0){r.textContent='Masukkan bilangan pembagi selain nol.';return;}const rem=((a%b)+b)%b;r.textContent=`${a} % ${b} = ${rem}. ${Math.abs(a)%2===0?'Bilangan pertama genap.':'Bilangan pertama ganjil.'}`;}
+function updateDecision(){const v=document.getElementById('nilai').value,r=document.getElementById('decisionResult');if(v===''||!Number.isFinite(Number(v))||Number(v)<0||Number(v)>100){r.textContent='Masukkan nilai antara 0 dan 100.';r.className='result bad';return;}const pass=Number(v)>=75;r.textContent=`Nilai ${v} → ${pass?'TUNTAS':'BELUM TUNTAS'}`;r.className='result '+(pass?'good':'bad');}
+function updateLoop(){const raw=document.getElementById('limit').value,n=Number(raw),r=document.getElementById('loopResult'),tb=document.getElementById('traceTable');if(raw===''||!Number.isInteger(n)||n<0||n>20){r.textContent='Masukkan bilangan bulat antara 0 dan 20.';tb.innerHTML='';return;}r.innerHTML=`Output: <b>${Array.from({length:n},(_,i)=>i).join(', ')||'(tidak ada)'}</b><br>Jumlah output: ${n}. Angka terakhir: ${n?n-1:'tidak ada'}.`;tb.innerHTML=Array.from({length:5},(_,i)=>`<tr><td>${i+1}</td><td>${i}</td><td>${i<5?'Benar':'Salah'}</td><td>${i<5?i:'Berhenti'}</td></tr>`).join('');}
+function collectAnswers(){const data={};document.querySelectorAll('[data-save]').forEach(el=>data[el.id]=el.value);data.quiz=quizData.map((q,i)=>{const s=document.querySelector(`input[name=q${i}]:checked`);return s?Number(s.value):null;});data.simulasi={dividend:document.getElementById('dividend').value,divisor:document.getElementById('divisor').value,nilai:document.getElementById('nilai').value,limit:document.getElementById('limit').value};return data;}
+function downloadAnswers(){const blob=new Blob([JSON.stringify(collectAnswers(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LKPD_Logika_Program_Jawaban.json';a.click();URL.revokeObjectURL(a.href);}
+function clearForm(){if(!confirm('Kosongkan seluruh jawaban LKPD?'))return;quizRawScore=null;document.querySelectorAll('input[data-save],textarea[data-save]').forEach(e=>e.value='');document.querySelectorAll('#quiz input').forEach(e=>e.checked=false);document.getElementById('quizScore').style.display='none';document.querySelectorAll('.feedback').forEach(e=>e.textContent='');updateProgress();updateModulo();updateDecision();updateLoop();try{localStorage.removeItem('lkpdLogikaProgram');}catch(e){}}
+function saveLocal(){try{localStorage.setItem('lkpdLogikaProgram',JSON.stringify(collectAnswers()));}catch(e){}}
+function restoreLocal(){try{const d=JSON.parse(localStorage.getItem('lkpdLogikaProgram')||'{}');Object.entries(d).forEach(([id,val])=>{const el=document.getElementById(id);if(el&&typeof val==='string')el.value=val;});if(d.quizRawScore!==undefined&&d.quizRawScore!==null){quizRawScore=Number(d.quizRawScore);document.getElementById('quizScore').style.display='block';document.getElementById('quizScore').textContent=`Nilai kuis tersimpan: ${quizRawScore}/100.`;}if(d.simulasi){Object.entries(d.simulasi).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.value=val;});}if(Array.isArray(d.quiz))d.quiz.forEach((v,i)=>{if(v!==null){const el=document.querySelector(`input[name=q${i}][value="${v}"]`);if(el)el.checked=true;}});}catch(e){}}
+
+// GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT SETELAH DEPLOY.
+const GOOGLE_APPS_SCRIPT_URL = "TEMPEL_URL_WEB_APP_APPS_SCRIPT_DI_SINI";
+const LKPD_VERSION = "logika-program-kelas-x-v1";
+function makeSubmissionId(){
+  const key="lkpdSubmissionId";
+  let id=localStorage.getItem(key);
+  if(!id){id=(crypto.randomUUID?crypto.randomUUID():("lkpd-"+Date.now()+"-"+Math.random().toString(16).slice(2)));localStorage.setItem(key,id);}
+  return id;
+}
+async function submitLKPD(){
+  const nama=document.getElementById('nama').value.trim();
+  const kelas=document.getElementById('kelas').value.trim();
+  if(!nama||!kelas){alert('Nama lengkap dan kelas wajib diisi sebelum mengirim.');return;}
+  const answers=quizData.map((q,i)=>{const s=document.querySelector(`input[name=q${i}]:checked`);return s?Number(s.value):null;});
+  if(answers.some(v=>v===null)){if(!confirm('Masih ada soal kuis yang belum dijawab. Tetap kirim?'))return;}
+  if(GOOGLE_APPS_SCRIPT_URL.includes("TEMPEL_URL")){
+    alert('LKPD belum terhubung. Guru perlu memasukkan URL Web App Google Apps Script pada file HTML terlebih dahulu.');
+    return;
+  }
+  const payload={
+    submissionId:makeSubmissionId(),
+    version:LKPD_VERSION,
+    identity:{
+      nama,kelas,
+      kelompok:document.getElementById('kelompok').value.trim(),
+      tanggal:document.getElementById('tanggal').value
+    },
+    answers:collectAnswers(),
+    quizAnswers:answers
+  };
+  const status=document.getElementById('submissionStatus');
+  status.textContent='Mengirim hasil… jangan tutup halaman dahulu.';
+  try{
+    // text/plain + no-cors avoids a browser preflight. Response is opaque, so the page
+    // cannot verify the server write; teacher verifies arrival in the Sheet.
+    await fetch(GOOGLE_APPS_SCRIPT_URL,{
+      method:'POST',mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(payload)
+    });
+    status.textContent='Permintaan pengiriman telah dikirim. Simpan halaman ini sampai beberapa detik, lalu periksa konfirmasi/petunjuk guru. Jika nama belum muncul di rekap, coba kirim ulang.';
+    status.className='result';
+  }catch(err){
+    status.textContent='Pengiriman gagal dari browser. Periksa koneksi internet dan coba lagi. Detail: '+err.message;
+    status.className='result bad';
+  }
+}
+
+renderQuiz();restoreLocal();updateProgress();updateModulo();updateDecision();updateLoop();
+document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',()=>{saveLocal();if(el.id==='dividend'||el.id==='divisor')updateModulo();if(el.id==='nilai')updateDecision();if(el.id==='limit')updateLoop();}));
+document.querySelectorAll('#quiz input').forEach(el=>el.addEventListener('change',saveLocal));
+</script>
+</body></html>
